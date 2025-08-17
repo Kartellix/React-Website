@@ -2,11 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Add the grainy texture style below */
+.grainy {
+  position: relative;
+  overflow: hidden;
+}
+
+.grainy::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://www.transparenttextures.com/patterns/grain.png');
+  opacity: 0.1;
+  /* You can adjust this value for more/less grain */
+  pointer-events: none;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
     font-family: 'Montserrat', sans-serif;
   }
@@ -16,15 +35,15 @@
   .btn-primary {
     @apply bg-accent-orange hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-montserrat font-bold transition-all duration-200 transform hover:scale-105;
   }
-  
+
   .btn-secondary {
     @apply bg-primary-700 hover:bg-accent-pink text-white px-6 py-3 rounded-lg font-montserrat font-normal transition-all duration-200;
   }
-  
+
   .card {
     @apply bg-white rounded-2xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300;
   }
-  
+
   .gradient-bg {
     @apply bg-gradient-to-r from-primary-500 to-black;
   }
@@ -34,22 +53,22 @@
   .text-shadow {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
-  
+
   .text-shadow-lg {
     text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
   }
-  
+
   .animate-on-scroll {
     opacity: 0;
     transform: translateY(20px);
     transition: all 0.6s ease-out;
   }
-  
+
   .animate-on-scroll.visible {
     opacity: 1;
     transform: translateY(0);
   }
-  
+
   /* Hide scrollbar for webkit browsers */
   .scrollbar-hide {
     -ms-overflow-style: none;
