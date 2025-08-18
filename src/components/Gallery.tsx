@@ -42,7 +42,7 @@ export const Gallery: React.FC<GalleryProps> = ({
           {/* Left Arrow Button */}
           <button
             onClick={scrollLeft}
-            className="absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-primary-700 text-white shadow-lg rounded-full p-3 hover:bg-primary-600 transition-all duration-200 hover:scale-110"
+            className="hidden sm:flex absolute left-0 top-1/2 transform -translate-y-1/2 z-10 bg-primary-700 text-white shadow-lg rounded-full p-3 hover:bg-primary-600 transition-all duration-200 hover:scale-110"
             aria-label="Scroll left"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -51,7 +51,7 @@ export const Gallery: React.FC<GalleryProps> = ({
           {/* Right Arrow Button */}
           <button
             onClick={scrollRight}
-            className="absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-primary-700 text-white shadow-lg rounded-full p-3 hover:bg-primary-600 transition-all duration-200 hover:scale-110"
+            className="hidden sm:flex absolute right-0 top-1/2 transform -translate-y-1/2 z-10 bg-primary-700 text-white shadow-lg rounded-full p-3 hover:bg-primary-600 transition-all duration-200 hover:scale-110"
             aria-label="Scroll right"
           >
             <ChevronRight className="w-6 h-6" />
@@ -60,7 +60,7 @@ export const Gallery: React.FC<GalleryProps> = ({
           {/* Scrollable container */}
           <div 
             ref={scrollContainerRef}
-            className="flex overflow-x-auto scrollbar-hide space-x-6 pb-4 mx-16 cursor-grab active:cursor-grabbing"
+            className="flex overflow-x-auto scrollbar-hide space-x-6 pb-4 mx-4 sm:mx-10 md:mx-16 cursor-grab active:cursor-grabbing"
             style={{ 
               scrollSnapType: 'x mandatory',
             }}
@@ -68,7 +68,7 @@ export const Gallery: React.FC<GalleryProps> = ({
             {images.map((image, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 w-72 h-96 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                className="flex-shrink-0 w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
                 style={{ scrollSnapAlign: 'start' }}
               >
                 <img

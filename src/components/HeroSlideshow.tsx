@@ -15,22 +15,22 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 }) => {
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-black">
-      <div className="pl-16 pr-4 py-20 w-full md:w-2/5 z-10">
+      <div className="px-6 sm:px-10 md:pl-16 md:pr-4 py-16 md:py-20 w-full md:w-2/5 z-10">
         <div className="space-y-8 text-left">
           {/* Main Title */}
-          <h1 className="text-5xl md:text-6xl lg:text-5xl font-montserrat font-black leading-tight animate-fade-in">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-montserrat font-black leading-tight animate-fade-in">
             <span className="text-white text-shadow-lg">{title}</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-white text-lg md:text-xl lg:text-2xl font-montserrat font-medium max-w-4xl leading-relaxed text-shadow animate-slide-up">
+          <p className="text-white text-base sm:text-lg md:text-xl lg:text-2xl font-montserrat font-medium max-w-4xl leading-relaxed text-shadow animate-slide-up">
             {subtitle}
           </p>
 
           {/* CTA Button */}
           <a
             href="mailto:nivedan@futureandai.com?cc=team@futureandai.com"
-            className="bg-gradient-to-r from-accent-orange to-accent-pink hover:from-accent-pink hover:to-accent-orange text-white px-5 py-2 rounded-xl font-montserrat font-bold text-lg transition-all duration-300 transform hover:scale-110 shadow-2xl backdrop-blur-sm inline-block"
+            className="bg-gradient-to-r from-accent-orange to-accent-pink hover:from-accent-pink hover:to-accent-orange text-white px-6 py-3 sm:px-8 rounded-xl font-montserrat font-bold text-base sm:text-lg transition-all duration-300 transform hover:scale-110 shadow-2xl backdrop-blur-sm inline-block w-full sm:w-auto text-center"
           >
             {ctaText}
           </a>
