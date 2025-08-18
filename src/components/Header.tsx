@@ -9,13 +9,13 @@ interface HeaderProps {
   ctaLink: string;
 }
 
-export const Header: React.FC<HeaderProps> = ({ navigation }) => {
+export const Header: React.FC<HeaderProps> = ({ logo, navigation, ctaText, ctaLink }) => {
   return (
     <header className="bg-black bg-gradient-to-r backdrop-blur-md sticky top-0 z-50 transition-all duration-300 shadow-lg">
       <div className="max-w-7xl mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
+        <div className="grid grid-cols-3 items-center relative">
           {/* Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center space-x-6 justify-self-start">
             {navigation.map((item, index) => (
               <a
                 key={index}
@@ -30,15 +30,19 @@ export const Header: React.FC<HeaderProps> = ({ navigation }) => {
           </nav>
 
           {/* Logo - Centered */}
-          <div className="flex-shrink-0 absolute left-1/2 transform -translate-x-1/2">
-            <div className="text-white font-montserrat font-bold text-2xl hover:text-accent-orange transition-colors duration-200">
-              AI with Nivedan
-            </div>
+          <div className="justify-self-center">
+            {logo ? (
+              <img src={logo} alt="AI with Nivedan logo" className="h-8 md:h-9 select-none" />
+            ) : (
+              <div className="text-white font-montserrat font-bold text-2xl hover:text-accent-orange transition-colors duration-200">
+                AI with Nivedan
+              </div>
+            )}
           </div>
 
           {/* Social Media Icons and Contact Button */}
-          <div className="flex items-center space-x-10">
-            <div className="flex items-center space-x-6 text-white text-lg">
+          <div className="flex items-center justify-self-end space-x-4 sm:space-x-6">
+            <div className="hidden md:flex items-center space-x-4 sm:space-x-6 text-white text-lg">
               <a
                 href="https://www.linkedin.com/in/nivedanrathi/"
                 target="_blank"
@@ -77,10 +81,12 @@ export const Header: React.FC<HeaderProps> = ({ navigation }) => {
             </div>
 
             <a
-              href="mailto:nivedan@futureandai.com?cc=team@futureandai.com"
-              className="px-6 py-2 bg-accent-orange text-white font-montserrat font-medium rounded-full hover:bg-accent-orange/90 transition-all duration-200"
+              href={ctaLink || "mailto:nivedan@futureandai.com?cc=team@futureandai.com"}
+              target={ctaLink ? "_blank" : undefined}
+              rel={ctaLink ? "noopener noreferrer" : undefined}
+              className="px-4 py-2 text-sm sm:px-6 sm:py-2 sm:text-base bg-accent-orange text-white font-montserrat font-medium rounded-full hover:bg-accent-orange/90 transition-all duration-200"
             >
-              Contact Me
+              {ctaText || 'Contact Me'}
             </a>
           </div>
         </div>

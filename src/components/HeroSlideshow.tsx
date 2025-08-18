@@ -12,10 +12,11 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
   title,
   subtitle,
   ctaText,
+  ctaLink,
 }) => {
   return (
     <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-black">
-      <div className="pl-16 pr-4 py-20 w-full md:w-2/5 z-10">
+      <div className="px-6 sm:pl-10 md:pl-16 pr-4 py-16 sm:py-20 w-full md:w-2/5 z-10">
         <div className="space-y-8 text-left">
           {/* Main Title */}
           <h1 className="text-5xl md:text-6xl lg:text-5xl font-montserrat font-black leading-tight animate-fade-in">
@@ -29,7 +30,9 @@ export const HeroSlideshow: React.FC<HeroSlideshowProps> = ({
 
           {/* CTA Button */}
           <a
-            href="mailto:nivedan@futureandai.com?cc=team@futureandai.com"
+            href={ctaLink}
+            target={ctaLink?.startsWith('http') ? '_blank' : undefined}
+            rel={ctaLink?.startsWith('http') ? 'noopener noreferrer' : undefined}
             className="bg-gradient-to-r from-accent-orange to-accent-pink hover:from-accent-pink hover:to-accent-orange text-white px-5 py-2 rounded-xl font-montserrat font-bold text-lg transition-all duration-300 transform hover:scale-110 shadow-2xl backdrop-blur-sm inline-block"
           >
             {ctaText}
