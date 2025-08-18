@@ -8,7 +8,7 @@ interface OfferingsGridProps {
 
 export const OfferingsGrid: React.FC<OfferingsGridProps> = ({ title, offerings }) => {
   return (
-    <section className="bg-gradient-to-br from-slate-50 to-gray-100 py-20">
+    <section className="bg-gradient-to-br from-slate-50 to-gray-100 py-16 md:py-20">
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -27,7 +27,7 @@ export const OfferingsGrid: React.FC<OfferingsGridProps> = ({ title, offerings }
               style={{ animationDelay: `${index * 100}ms` }}
             >
               {/* Image Container */}
-              <div className="relative h-64 overflow-hidden">
+              <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
                 <img
                   src={offering.imageUrl}
                   alt={offering.title}
@@ -37,7 +37,7 @@ export const OfferingsGrid: React.FC<OfferingsGridProps> = ({ title, offerings }
               </div>
 
               {/* Content Container */}
-              <div className={`${offering.bgColor} p-4 relative min-h-80 rounded-2xl`}>
+              <div className={`${offering.bgColor} p-4 sm:p-5 md:p-6 relative min-h-72 md:min-h-80 rounded-2xl`}>
                 {/* Title */}
                 <h3 className="text-2xl font-bold text-gray-900 mb-3 group-hover:text-gray-800 transition-colors duration-200">
                   {offering.title}
@@ -46,7 +46,7 @@ export const OfferingsGrid: React.FC<OfferingsGridProps> = ({ title, offerings }
                 {/* Features */}
                 <div className="space-y-2">
                   {offering.features.map((feature, featureIndex) => (
-                    <div key={featureIndex} className="text-gray-600 text-lg leading-relaxed">
+                    <div key={featureIndex} className="text-gray-600 text-base sm:text-lg leading-relaxed">
                       {feature.startsWith('Featured Clients:') ? (
                         <div className="font-semibold text-blue-700 mb-2">
                           {feature}

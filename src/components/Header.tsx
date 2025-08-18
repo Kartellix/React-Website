@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavigationItem } from '../types';
 import { FaLinkedinIn, FaTwitter, FaInstagram, FaYoutube } from 'react-icons/fa';
 
@@ -10,11 +10,18 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ navigation }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <header className="bg-black bg-gradient-to-r backdrop-blur-md sticky top-0 z-50 transition-all duration-300 shadow-lg">
-      <div className="max-w-7xl mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Navigation Links */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+        <div className="relative flex items-center justify-between">
+          {/* Mobile Brand */}
+          <div className="md:hidden text-white font-montserrat font-bold text-xl">
+            AI with Nivedan
+          </div>
+
+          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
             {navigation.map((item, index) => (
               <a
@@ -29,15 +36,15 @@ export const Header: React.FC<HeaderProps> = ({ navigation }) => {
             ))}
           </nav>
 
-          {/* Logo - Centered */}
-          <div className="flex-shrink-0 absolute left-1/2 transform -translate-x-1/2">
+          {/* Logo - Centered on md+ */}
+          <div className="hidden md:block flex-shrink-0 absolute left-1/2 transform -translate-x-1/2">
             <div className="text-white font-montserrat font-bold text-2xl hover:text-accent-orange transition-colors duration-200">
               AI with Nivedan
             </div>
           </div>
 
-          {/* Social Media Icons and Contact Button */}
-          <div className="flex items-center space-x-10">
+          {/* Social Media Icons and Contact Button (md+) */}
+          <div className="hidden md:flex items-center space-x-10">
             <div className="flex items-center space-x-6 text-white text-lg">
               <a
                 href="https://www.linkedin.com/in/nivedanrathi/"
@@ -79,6 +86,78 @@ export const Header: React.FC<HeaderProps> = ({ navigation }) => {
             <a
               href="mailto:nivedan@futureandai.com?cc=team@futureandai.com"
               className="px-6 py-2 bg-accent-orange text-white font-montserrat font-medium rounded-full hover:bg-accent-orange/90 transition-all duration-200"
+            >
+              Contact Me
+            </a>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            type="button"
+            className="md:hidden inline-flex items-center justify-center p-2 rounded-md text-white hover:text-accent-orange hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-accent-orange"
+            aria-expanded={isMenuOpen}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <span className="sr-only">Open menu</span>
+            <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"} />
+            </svg>
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        <div className={`${isMenuOpen ? 'block' : 'hidden'} md:hidden mt-3`}>
+          <div className="space-y-3 bg-black/80 rounded-lg p-4">
+            <div className="flex flex-col space-y-3">
+              {navigation.map((item, index) => (
+                <a
+                  key={index}
+                  href={item.href}
+                  target={item.external ? "_blank" : "_self"}
+                  rel={item.external ? "noreferrer noopener" : undefined}
+                  className="text-white text-base font-montserrat font-medium hover:text-accent-pink transition-colors duration-200"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            <div className="flex items-center space-x-6 pt-2 text-white text-lg">
+              <a
+                href="https://www.linkedin.com/in/nivedanrathi/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent-orange transition-colors duration-200"
+              >
+                <FaLinkedinIn />
+              </a>
+              <a
+                href="https://x.com/nivedan_ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent-orange transition-colors duration-200"
+              >
+                <FaTwitter />
+              </a>
+              <a
+                href="https://www.instagram.com/nivedan.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent-orange transition-colors duration-200"
+              >
+                <FaInstagram />
+              </a>
+              <a
+                href="https://www.youtube.com/@nivedan.ai25"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent-orange transition-colors duration-200"
+              >
+                <FaYoutube />
+              </a>
+            </div>
+            <a
+              href="mailto:nivedan@futureandai.com?cc=team@futureandai.com"
+              className="block w-full text-center px-6 py-2 bg-accent-orange text-white font-montserrat font-medium rounded-full hover:bg-accent-orange/90 transition-all duration-200"
             >
               Contact Me
             </a>

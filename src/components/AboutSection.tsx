@@ -26,25 +26,25 @@ Beyond his 70+ global keynotes, Nivedan leads the "AI Powered Entrepreneurs" com
 
 For leaders seeking to transform AI complexity into competitive advantage, Nivedan brings battle-tested expertise in crafting actionable strategies that deliver measurable impact.`;
   return (
-    <section className="bg-gradient-to-b from-primary-50 to-white py-20">
+    <section className="bg-gradient-to-b from-primary-50 to-white py-16 md:py-20">
       <div className="max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Content */}
           <div className="space-y-5 animate-fade-in">
-            <h2 className="text-4xl font-montserrat font-bold text-primary-500 animate-slide-up">
+            <h2 className="text-3xl md:text-4xl font-montserrat font-bold text-primary-500 animate-slide-up">
               {title}
             </h2>
             
-            <h3 className="text-5xl font-montserrat font-black text-primary-700 leading-tight">
+            <h3 className="text-4xl md:text-5xl font-montserrat font-black text-primary-700 leading-tight">
               {name}
             </h3>
             
             <div className="inline-block bg-gradient-to-r from-accent-orange to-accent-pink text-white px-6 py-3 rounded-xl shadow-lg">
-              <span className="font-montserrat font-semibold text-lg">{role}</span>
+              <span className="font-montserrat font-semibold text-base sm:text-lg">{role}</span>
             </div>
 
             <div className="prose prose-gray max-w-none">
-              <div className="text-primary-700 text-lg leading-relaxed font-montserrat">
+              <div className="text-primary-700 text-base sm:text-lg leading-relaxed font-montserrat">
                 <p className="mb-4 whitespace-pre-line">
                   {newDescription}
                   {!isExpanded && (
@@ -74,7 +74,7 @@ For leaders seeking to transform AI complexity into competitive advantage, Nived
           </div>
 
           {/* Profile Image */}
-          <div className="relative animate-scale-in max-w-sm">
+          <div className="relative animate-scale-in max-w-sm mx-auto">
             <div className="bg-gradient-to-br from-accent-orange/20 to-accent-pink/20 rounded-3xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105">
               <img 
                 src={profileImage}
@@ -90,33 +90,33 @@ For leaders seeking to transform AI complexity into competitive advantage, Nived
         {/* Four Achievement Badges with Images Only */}
         <div className="mt-20 animate-fade-in">
           <div>
-            <div className="flex justify-center items-center space-x-20 flex-wrap gap-8">
+            <div className="flex justify-center items-center flex-wrap gap-6 sm:gap-8 md:gap-12">
               {/* Alumnus */}
               <img
                 src="/lovable-uploads/alumnus.jpg"
                 alt="Alumnus"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
+                className="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
               />
               
               {/* Ex-Meesho */}
               <img
                 src="/lovable-uploads/exmeesho.jpg"
                 alt="Ex-Meesho"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
+                className="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
               />
               
               {/* Speaker */}
               <img
                 src="/lovable-uploads/speaker.jpg"
                 alt="Speaker"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
+                className="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
               />
               
               {/* Angel Investor */}
               <img
                 src="/lovable-uploads/angel investor.jpg"
                 alt="Angel Investor"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
+                className="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
               />
             </div>
           </div>

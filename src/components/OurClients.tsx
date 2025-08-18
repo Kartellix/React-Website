@@ -24,7 +24,7 @@ export const OurClients: React.FC<OurClientsProps> = ({
           {brands.map((brand, index) => (
             <div
               key={index}
-              className="group relative flex items-center justify-center w-full h-20 bg-white rounded-lg transition-all duration-300 transform hover:scale-105 cursor-pointer"
+              className="group relative flex items-center justify-center w-full h-16 sm:h-20 bg-white rounded-lg transition-all duration-300 transform hover:scale-105 cursor-pointer"
               onMouseEnter={() => setHoveredBrand(brand)}
               onMouseLeave={() => setHoveredBrand(null)}
             >
@@ -34,7 +34,7 @@ export const OurClients: React.FC<OurClientsProps> = ({
                 className="max-w-full max-h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300"
                 draggable={false}
               />
-              <div className={`absolute bottom-full mb-2 w-auto max-w-xs bg-white p-4 rounded-lg shadow-lg z-10 transition-all duration-300 transform-gpu ${hoveredBrand?.name === brand.name ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'}`}>
+              <div className={`hidden md:block absolute bottom-full mb-2 w-auto max-w-xs bg-white p-4 rounded-lg shadow-lg z-10 transition-all duration-300 transform-gpu ${hoveredBrand?.name === brand.name ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'}`}>
                 <div className="flex items-center gap-4 mb-2">
                   <img
                     src={brand.logo}

@@ -7,17 +7,17 @@ export default function WeeklyAINewsletter() {
   return (
     <div className="bg-black text-white">
       {/* Newsletter Section */}
-      <section className="py-16 px-6 md:px-8 lg:px-12" id="subscribe">
+      <section className="py-14 md:py-16 px-4 sm:px-6 md:px-8 lg:px-12" id="subscribe">
         <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             {/* Left side - Content */}
             <div className="space-y-6">
-              <h1 className="text-3xl md:text-4xl lg:text-4xl font-bold leading-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-bold leading-tight">
                 <span className="text-blue-700 block">Weekly AI Newsletter:</span>
                 <span className="text-white block mt-3">Subscribe Today</span>
               </h1>
 
-              <p className="text-lg md:text-xl leading-relaxed text-gray-300">
+              <p className="text-base sm:text-lg md:text-xl leading-relaxed text-gray-300">
                 Cut through the noise with curated insights on groundbreaking AI
                 tools, trending stories, and more. Join 130,000+ professionals
                 navigating the AI revolution.
@@ -25,7 +25,7 @@ export default function WeeklyAINewsletter() {
             </div>
 
             {/* Right side - Form */}
-            <div className="bg-gray-900 p-8 rounded-lg">
+            <div className="bg-gray-900 p-6 md:p-8 rounded-lg">
               <form
                 action="https://emails.lla.in/subscribe"
                 method="POST"
