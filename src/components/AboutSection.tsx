@@ -12,6 +12,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   title, 
   name, 
   role, 
+  description,
   profileImage
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -25,26 +26,26 @@ const hiddenContent = `His acclaimed masterclass at NTU Singapore on "The New Va
 Beyond his 70+ global keynotes, Nivedan leads the "AI Powered Entrepreneurs" community and designs next-generation AI curriculum, pursuing one mission: unlocking unprecedented value at the intersection of human creativity and artificial intelligence.
 
 For leaders seeking to transform AI complexity into competitive advantage, Nivedan brings battle-tested expertise in crafting actionable strategies that deliver measurable impact.`;
+
   return (
-    <section className="bg-gradient-to-b from-primary-50 to-white py-20">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <section className="bg-gradient-to-b from-primary-50 to-white py-12 sm:py-16 md:py-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
           {/* Content */}
-          <div className="space-y-5 animate-fade-in">
-            <h2 className="text-4xl font-montserrat font-bold text-primary-500 animate-slide-up">
+          <div className="space-y-4 sm:space-y-5 animate-fade-in order-2 lg:order-1">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-montserrat font-bold text-primary-500 animate-slide-up">
               {title}
             </h2>
             
-            <h3 className="text-5xl font-montserrat font-black text-primary-700 leading-tight">
-              {name}
-            </h3>
-            
-            <div className="inline-block bg-gradient-to-r from-accent-orange to-accent-pink text-white px-6 py-3 rounded-xl shadow-lg">
-              <span className="font-montserrat font-semibold text-lg">{role}</span>
+            <div className="space-y-2">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">
+                {name}
+              </h1>
+              <span className="font-montserrat font-semibold text-base sm:text-lg">{role}</span>
             </div>
 
             <div className="prose prose-gray max-w-none">
-              <div className="text-primary-700 text-lg leading-relaxed font-montserrat">
+              <div className="text-primary-700 text-base sm:text-lg leading-relaxed font-montserrat">
                 <p className="mb-4 whitespace-pre-line">
                   {newDescription}
                   {!isExpanded && (
@@ -74,50 +75,15 @@ For leaders seeking to transform AI complexity into competitive advantage, Nived
           </div>
 
           {/* Profile Image */}
-          <div className="relative animate-scale-in max-w-sm">
-            <div className="bg-gradient-to-br from-accent-orange/20 to-accent-pink/20 rounded-3xl p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105">
+          <div className="relative animate-scale-in max-w-sm mx-auto lg:mx-0 order-1 lg:order-2">
+            <div className="bg-gradient-to-br from-accent-orange/20 to-accent-pink/20 rounded-3xl p-4 sm:p-6 shadow-2xl hover:shadow-3xl transition-all duration-300 transform hover:scale-105">
               <img 
                 src={profileImage}
                 alt={name}
                 className="w-full h-auto object-cover rounded-2xl"
               />
-              <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-r from-accent-orange to-accent-pink rounded-full opacity-20 animate-pulse"></div>
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-r from-accent-pink to-primary-500 rounded-full opacity-20 animate-pulse"></div>
-            </div>
-          </div>
-        </div>
-
-        {/* Four Achievement Badges with Images Only */}
-        <div className="mt-20 animate-fade-in">
-          <div>
-            <div className="flex justify-center items-center space-x-20 flex-wrap gap-8">
-              {/* Alumnus */}
-              <img
-                src="/lovable-uploads/alumnus.jpg"
-                alt="Alumnus"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
-              />
-              
-              {/* Ex-Meesho */}
-              <img
-                src="/lovable-uploads/exmeesho.jpg"
-                alt="Ex-Meesho"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
-              />
-              
-              {/* Speaker */}
-              <img
-                src="/lovable-uploads/speaker.jpg"
-                alt="Speaker"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
-              />
-              
-              {/* Angel Investor */}
-              <img
-                src="/lovable-uploads/angel investor.jpg"
-                alt="Angel Investor"
-                className="w-36 h-36 rounded-full object-cover transform hover:scale-110 transition-all duration-300"
-              />
+              <div className="absolute -top-2 -right-2 sm:-top-4 sm:-right-4 w-12 h-12 sm:w-20 sm:h-20 bg-gradient-to-r from-accent-orange to-accent-pink rounded-full opacity-20 animate-pulse"></div>
+              <div className="absolute -bottom-2 -left-2 sm:-bottom-4 sm:-left-4 w-10 h-10 sm:w-16 sm:h-16 bg-gradient-to-r from-accent-pink to-primary-500 rounded-full opacity-20 animate-pulse"></div>
             </div>
           </div>
         </div>
